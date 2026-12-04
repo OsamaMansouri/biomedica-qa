@@ -9,6 +9,6 @@ export const checkoutGuest = {
   address: "12 Rue de la Paix",
   city: "Casablanca",
   postalCode: "20000",
-  country: "Maroc",
+  country: "MA",
   state: "",
 } as const;
