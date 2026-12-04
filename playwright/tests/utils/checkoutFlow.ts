@@ -71,11 +71,38 @@ export async function fillCheckoutGuestAddress(
   await page.getByTestId("qa-checkout-email").fill(checkoutGuest.email);
   await page.getByTestId("qa-checkout-phone").fill(checkoutGuest.phone);
   await page.getByPlaceholder(p.address, { exact: true }).fill(checkoutGuest.address);
-  await page.getByTestId("qa-checkout-country-trigger").click();
-  await page.getByTestId("qa-checkout-country").fill(checkoutGuest.country);
-  await page.getByTestId(`qa-checkout-country-option-${checkoutGuest.country}`).click();
+  await selectCheckoutCountry(page, checkoutGuest.country);
   await page.getByPlaceholder(p.city, { exact: true }).fill(checkoutGuest.city);
   await page.getByPlaceholder(p.postalCode, { exact: true }).fill(checkoutGuest.postalCode);
+}
+
+/** Searchable country combobox: open, type, pick ISO option. */
+export async function selectCheckoutCountry(
+  page: Page,
+  countryCode: string,
+  searchText: string = countryCode,
+): Promise<void> {
+  await page.getByTestId("qa-checkout-country-trigger").click();
+  const search = page.getByTestId("qa-checkout-country");
+  await expect(search).toBeVisible({ timeout: SLOW_UI_TIMEOUT_MS });
+  await search.fill(searchText);
+  await page
+    .getByTestId(`qa-checkout-country-option-${countryCode}`)
+    .click();
+}
+
+export async function waitForShippingMethods(page: Page) {
+  const shipping = page.locator('input[name="shipping-method"]');
+  await expect(shipping.first()).toBeVisible({ timeout: SLOW_UI_TIMEOUT_MS });
+  return shipping;
+}
+
+/** Visible label blobs for each shipping radio (name + eta + price). */
+export async function shippingMethodLabelTexts(page: Page): Promise<string[]> {
+  return page
+    .locator('label:has(input[name="shipping-method"])')
+    .allTextContents()
+    .then((rows) => rows.map((t) => t.replace(/\s+/g, " ").trim()));
 }
 
 export async function selectFirstShippingMethod(page: Page): Promise<void> {
