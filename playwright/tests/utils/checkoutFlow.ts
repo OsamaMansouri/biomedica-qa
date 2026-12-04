@@ -71,7 +71,7 @@ export async function fillCheckoutGuestAddress(
   await page.getByTestId("qa-checkout-email").fill(checkoutGuest.email);
   await page.getByTestId("qa-checkout-phone").fill(checkoutGuest.phone);
   await page.getByPlaceholder(p.address, { exact: true }).fill(checkoutGuest.address);
-  await page.getByPlaceholder(p.country, { exact: true }).fill(checkoutGuest.country);
+  await page.getByTestId("qa-checkout-country").selectOption(checkoutGuest.country);
   await page.getByPlaceholder(p.city, { exact: true }).fill(checkoutGuest.city);
   await page.getByPlaceholder(p.postalCode, { exact: true }).fill(checkoutGuest.postalCode);
 }
