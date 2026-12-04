@@ -12,7 +12,9 @@ test.describe("E2E: checkout shipping methods", () => {
   }) => {
     await addDefaultProductFromPdp(page);
     await openCheckoutFromCart(page);
-    await page.getByTestId("qa-checkout-country").selectOption("MA");
+    await page.getByTestId("qa-checkout-country-trigger").click();
+    await page.getByTestId("qa-checkout-country").fill("MA");
+    await page.getByTestId("qa-checkout-country-option-MA").click();
 
     const shipping = page.locator('input[name="shipping-method"]');
     await expect(shipping.first()).toBeVisible({ timeout: SLOW_UI_TIMEOUT_MS });
@@ -24,7 +26,9 @@ test.describe("E2E: checkout shipping methods", () => {
   }) => {
     await addDefaultProductFromPdp(page);
     await openCheckoutFromCart(page);
-    await page.getByTestId("qa-checkout-country").selectOption("MA");
+    await page.getByTestId("qa-checkout-country-trigger").click();
+    await page.getByTestId("qa-checkout-country").fill("MA");
+    await page.getByTestId("qa-checkout-country-option-MA").click();
 
     const shipping = page.locator('input[name="shipping-method"]');
     await expect(shipping.first()).toBeVisible({ timeout: SLOW_UI_TIMEOUT_MS });
